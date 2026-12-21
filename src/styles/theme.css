@@ -1,0 +1,117 @@
+/* Rani Roop Ornaments — Custom Boutique Styles & Animations */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #161A1D;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.glass-nav {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card-lift {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -16px rgba(11, 29, 34, 0.22);
+}
+
+.img-zoom {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in-soft {
+  animation: fadeSlideUp 280ms ease-out both;
+}
+
+.shimmer-bar {
+  background: linear-gradient(90deg, #C8A35A 0%, #E8D5AA 50%, #C8A35A 100%);
+  background-size: 200% 100%;
+}
+
+.hero-slide {
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.hero-slide.inactive {
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-slide img {
+  transition: transform 4500ms ease-out;
+}
+.hero-slide.inactive img {
+  transform: scale(1.04);
+}
+.hero-slide.active img {
+  transform: scale(1);
+}
+
+@keyframes slideProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.hero-dot-fill {
+  animation: slideProgress 4500ms linear forwards;
+}
+
+.hero-paused .hero-dot-fill {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in-soft,
+  .hero-dot-fill {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

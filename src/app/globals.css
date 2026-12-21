@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+@theme inline {
+  /* Rani Roop Ornaments Palette (User Design System) */
+  --color-obsidian: #0B1D22;
+  --color-tealDeep: #102B33;
+  --color-tealSoft: #19414C;
+  --color-champagne: #C8A35A;
+  --color-champagneLight: #E8D5AA;
+  --color-ivory: #FAF8F5;
+  --color-cream: #F3EFE8;
+  --color-blush: #F7F1F9;
+
+  /* Compatibility aliases for secondary preview pages */
+  --color-porcelain: #FFFFFF;
+  --color-burnished: #A6844B;
+  --color-rose-gold: #C99A8E;
+  --color-espresso: #0B1D22;
+  --color-taupe: #64605B;
+  --color-sand: #E6DFD3;
+  --color-sage: #2E6B52;
+  --color-terracotta: #B44339;
+
+  /* Typography */
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-editorial: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-script: var(--font-dancing), Georgia, cursive;
+  --font-signature: var(--font-dancing), Georgia, cursive;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+/* Accessible keyboard focus visibility across storefront & admin */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 2px;
+}
